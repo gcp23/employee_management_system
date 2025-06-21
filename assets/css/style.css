@@ -1,0 +1,240 @@
+
+body {
+  background: linear-gradient(135deg, #232526 0%, #414345 100%);
+  color: #f1f1f1;
+  min-height: 100vh;
+}
+
+.navbar {
+  background: rgba(35, 37, 38, 0.7) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 2px solid rgba(0,188,212,0.15);
+  box-shadow: 0 4px 24px rgba(0,188,212,0.05);
+}
+
+.navbar .navbar-brand, .navbar .nav-link {
+  color: #f1f1f1 !important;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.navbar .nav-link.active, .navbar .nav-link:hover {
+  color: #00bcd4 !important;
+  text-shadow: 0 0 8px #00bcd4;
+}
+
+.card {
+  background: rgba(35, 37, 38, 0.55);
+  border-radius: 1.2rem;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.25);
+  border: 1px solid rgba(0,188,212,0.18);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.card:hover {
+  box-shadow: 0 16px 48px 0 rgba(0,188,212,0.25);
+  transform: translateY(-4px) scale(1.02);
+}
+
+.card-title {
+  color: #00bcd4;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 8px rgba(0,188,212,0.15);
+}
+
+.form-control {
+  background: rgba(24,26,27,0.7);
+  color: #f1f1f1;
+  border: 1px solid #333;
+  border-radius: 0.7rem;
+  box-shadow: 0 2px 8px rgba(0,188,212,0.05);
+}
+
+.form-control:focus {
+  background: rgba(35,37,38,0.8);
+  color: #fff;
+  border-color: #00bcd4;
+  box-shadow: 0 0 0 0.2rem rgba(0,188,212,0.15);
+}
+
+.btn-primary, .btn-success {
+  background: linear-gradient(90deg, #00bcd4 0%, #2196f3 100%);
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 0.7rem;
+  box-shadow: 0 2px 8px rgba(0,188,212,0.10);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.btn-primary:hover, .btn-success:hover {
+  background: linear-gradient(90deg, #2196f3 0%, #00bcd4 100%);
+  box-shadow: 0 4px 16px rgba(0,188,212,0.18);
+}
+
+.table {
+  background: rgba(35, 37, 38, 0.55);
+  color: #f1f1f1;
+  border-radius: 0.7rem;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,188,212,0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.table th {
+  background: rgba(24,26,27,0.8);
+  color: #00bcd4;
+  border-bottom: 2px solid #00bcd4;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.table td {
+  background: rgba(35, 37, 38, 0.55);
+  color: #f1f1f1;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+#loginMsg, #registerMsg, #addEmpMsg, #empListMsg {
+  color: #ff5252;
+  font-weight: 600;
+  text-shadow: 0 2px 8px rgba(255,82,82,0.15);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  background: #232526;
+}
+::-webkit-scrollbar-thumb {
+  background: #00bcd4;
+  border-radius: 4px;
+}
+
+a {
+  color: #00bcd4;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+a:hover {
+  color: #2196f3;
+  text-shadow: 0 0 8px #00bcd4;
+}
+
+/* Add a subtle animated gradient overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: -1;
+  background: linear-gradient(120deg, rgba(0,188,212,0.08) 0%, rgba(33,150,243,0.08) 100%);
+  animation: gradientMove 8s ease-in-out infinite alternate;
+}
+@keyframes gradientMove {
+  0% { filter: blur(0px); }
+  100% { filter: blur(8px); }
+}
+
+/* Add icon styles and spacing */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2em;
+  margin-right: 0.4em;
+  vertical-align: middle;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+.icon-action {
+  cursor: pointer;
+  color: #00bcd4;
+  margin: 0 0.2em;
+}
+.icon-action:hover {
+  color: #ff5252;
+  text-shadow: 0 0 8px #ff5252;
+}
+
+/* Add more spacing for nav and table actions */
+.navbar .nav-link .icon {
+  margin-right: 0.5em;
+}
+.table .icon-action {
+  font-size: 1.1em;
+}
+
+/* Button glowing focus */
+.btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 0.25rem rgba(0,188,212,0.25) !important;
+}
+
+/* Animated search box */
+#searchBox {
+  max-width: 350px;
+  background: rgba(24,26,27,0.9);
+  border: 1.5px solid #00bcd4;
+  color: #f1f1f1;
+  border-radius: 0.7rem;
+  box-shadow: 0 2px 8px rgba(0,188,212,0.10);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+#searchBox:focus {
+  border-color: #2196f3;
+  box-shadow: 0 0 0 0.2rem rgba(33,150,243,0.15);
+}
+
+/* Modal background for future use */
+.modal-backdrop {
+  background: rgba(24,26,27,0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Employee List Card Enhancements */
+.card.employee-list {
+  background: rgba(35, 37, 38, 0.7);
+  border-radius: 1.2rem;
+  box-shadow: 0 8px 32px 0 rgba(0,188,212,0.18);
+  border: 1.5px solid rgba(0,188,212,0.18);
+  padding: 2rem 2rem 1.5rem 2rem;
+}
+.card.employee-list .card-title {
+  color: #00bcd4;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 8px rgba(0,188,212,0.15);
+}
+
+/* Table container shadow */
+#empTableContainer {
+  border-radius: 0.7rem;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,188,212,0.08);
+}
+
+/* Pagination styling */
+.pagination-dark .page-link {
+  background: rgba(24,26,27,0.8);
+  color: #00bcd4;
+  border: none;
+  margin: 0 2px;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+.pagination-dark .page-link:hover, .pagination-dark .page-item.active .page-link {
+  background: linear-gradient(90deg, #00bcd4 0%, #2196f3 100%);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0,188,212,0.10);
+}
+.pagination-dark .page-item.disabled .page-link {
+  color: #888;
+  background: rgba(24,26,27,0.4);
+} 
