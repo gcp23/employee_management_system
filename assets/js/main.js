@@ -1,37 +1,57 @@
- function calculateSalary() {
-            const baseSalary = parseFloat(document.getElementById('baseSalary').value) || 0;
-            const empType = document.getElementById('empType').value;
-            let calculatedSalary = 0;
+function calculateGrossSalary() {
+    let base = parseFloat(document.getElementById("basicSalary").value);
 
-            if (empType === 'Full-time') {
-                calculatedSalary = baseSalary;
-            } else if (empType === 'Part-time') {
-                calculatedSalary = baseSalary * 0.5;
-            } else if (empType === 'Contract') {
-                calculatedSalary = baseSalary * 0.8;
-            }
+    if (!base || base <= 0) {
+        document.getElementById("grossSalaryOutput").value = "";
+        return;
+    }
 
-            document.getElementById('calculatedSalary').value = calculatedSalary.toFixed(2);
-        }
+    let hra = base * 0.20;
+    let allowance = base * 0.10;
+    let gross = base + hra + allowance;
 
-
+    document.getElementById("grossSalaryOutput").value = gross.toFixed(2);
+}
 
 document.addEventListener('DOMContentLoaded', () => {
-  const searchBox = document.getElementById('searchBox');
-  const empTableBody = document.getElementById('empTableBody');
+    const searchBox = document.getElementById('searchBox');
+    const empTableBody = document.getElementById('empTableBody');
 
-  searchBox.addEventListener('keyup', () => {
-    const query = searchBox.value.trim();
+    if (searchBox) {
+        searchBox.addEventListener('keyup', () => {
+            const query = searchBox.value.trim();
+    
+            const xhr = new XMLHttpRequest();
+            xhr.open("GET", "searchEmp.php?q=" + encodeURIComponent(query), true);
+    
+            xhr.onload = function () {
+                if (xhr.status === 200) {
+                    empTableBody.innerHTML = xhr.responseText;
+                }
+            };
+    
+            xhr.send();
+        });
+    }
+});
 
-    const xhr = new XMLHttpRequest();
-    xhr.open("GET", "searchEmp.php?q=" + encodeURIComponent(query), true);
+// FORM VALIDATION
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.querySelector("form");
+    if (form) {
+        form.addEventListener("submit", function (e) {
+            const base = document.getElementById("basicSalary").value;
+            const gross = document.getElementById("grossSalaryOutput").value;
 
-    xhr.onload = function () {
-      if (xhr.status === 200) {
-        empTableBody.innerHTML = xhr.responseText;
-      }
-    };
+            if (base === "" || parseFloat(base) <= 0) {
+                e.preventDefault();
+                alert("Enter valid Basic Salary");
+                return;
+            }
 
-    xhr.send();
-  });
+            if (gross === "") {
+                calculateGrossSalary();
+            }
+        });
+    }
 });

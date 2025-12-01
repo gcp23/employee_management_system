@@ -33,10 +33,6 @@ body {
   -webkit-backdrop-filter: blur(16px);
   transition: box-shadow 0.3s, transform 0.3s;
 }
-.card:hover {
-  box-shadow: 0 16px 48px 0 rgba(0,188,212,0.25);
-  transform: translateY(-4px) scale(1.02);
-}
 
 .card-title {
   color: #00bcd4;
@@ -212,14 +208,12 @@ body::before {
   text-shadow: 0 2px 8px rgba(0,188,212,0.15);
 }
 
-/* Table container shadow */
 #empTableContainer {
   border-radius: 0.7rem;
   overflow: hidden;
   box-shadow: 0 2px 12px rgba(0,188,212,0.08);
 }
 
-/* Pagination styling */
 .pagination-dark .page-link {
   background: rgba(24,26,27,0.8);
   color: #00bcd4;
@@ -229,11 +223,7 @@ body::before {
   font-weight: 600;
   transition: background 0.2s, color 0.2s;
 }
-.pagination-dark .page-link:hover, .pagination-dark .page-item.active .page-link {
-  background: linear-gradient(90deg, #00bcd4 0%, #2196f3 100%);
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(0,188,212,0.10);
-}
+
 .pagination-dark .page-item.disabled .page-link {
   color: #888;
   background: rgba(24,26,27,0.4);
